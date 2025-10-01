@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Vani Mam</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+        background-size: 400% 400%;
+        animation: gradientShift 15s ease infinite;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: white;
+        text-align: center;
+        overflow-x: hidden;
+        min-height: 100vh;
+    }
+
+    @keyframes gradientShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* Confetti */
+    .confetti {
+        position: fixed;
+        width: clamp(6px, 1.5vw, 10px);
+        height: clamp(6px, 1.5vw, 10px);
+        top: -10px;
+        z-index: 9999;
+        animation: confettiFall 3s linear infinite;
+    }
+
+    @keyframes confettiFall {
+        to {
+            transform: translateY(100vh) rotate(720deg);
+            opacity: 0;
+        }
+    }
+
+    .hero-section {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: clamp(1rem, 4vw, 2rem);
+        position: relative;
+    }
+
+    h1 {
+        font-size: clamp(2rem, 8vw, 4.5em);
+        margin: clamp(0.5rem, 2vh, 1.25rem) 0;
+        font-weight: 800;
+        background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: shimmer 3s linear infinite, float 3s ease-in-out infinite;
+        filter: drop-shadow(0 0 clamp(10px, 2vw, 20px) rgba(255, 215, 0, 0.5));
+        line-height: 1.2;
+        padding: 0 clamp(0.5rem, 2vw, 1rem);
+    }
+
+    @keyframes shimmer {
+        to { background-position: 200% center; }
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(clamp(-10px, -2vh, -20px)); }
+    }
+
+    .subtitle {
+        font-size: clamp(1rem, 4vw, 1.8em);
+        margin: clamp(1rem, 2vh, 1.25rem) 0;
+        font-weight: 600;
+        opacity: 0;
+        animation: fadeInUp 1s forwards 0.5s;
+        background: linear-gradient(90deg, #fff, #ffd700, #fff);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        filter: drop-shadow(0 2px 10px rgba(255, 255, 255, 0.3));
+        padding: 0 clamp(0.5rem, 2vw, 1rem);
+        line-height: 1.4;
+    }
+
+    @keyframes fadeInUp {
+        from { 
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .message {
+        font-size: clamp(1rem, 3.5vw, 1.5em);
+        font-weight: 600;
+        padding: clamp(1rem, 4vw, 1.5625rem) clamp(1.25rem, 5vw, 2.5rem);
+        margin: clamp(1rem, 3vh, 1.25rem) auto;
+        max-width: min(90%, 50rem);
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(20px);
+        border-radius: clamp(15px, 3vw, 20px);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.3);
+        opacity: 0;
+        animation: slideIn 0.6s forwards;
+        transform: translateX(-100px);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        line-height: 1.5;
+    }
+
+    .message:hover {
+        transform: translateX(0) scale(1.02);
+        box-shadow: 0 0.75rem 2.5rem rgba(255, 215, 0, 0.4), 0 0 3.75rem rgba(255, 215, 0, 0.2);
+    }
+
+    @keyframes slideIn {
+        to { 
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    /* Balloons - Enhanced and Responsive */
+    .balloon {
+        position: absolute;
+        width: clamp(40px, 8vw, 60px);
+        height: clamp(53px, 10.5vw, 80px);
+        border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        animation: floatUp 12s linear infinite;
+        filter: drop-shadow(0 0.3125rem 0.9375rem rgba(0, 0, 0, 0.3));
+        z-index: 100;
+    }
+
+    .balloon::after {
+        content: '';
+        position: absolute;
+        bottom: clamp(-15px, -3vw, -20px);
+        left: 50%;
+        width: 2px;
+        height: clamp(20px, 4vw, 30px);
+        background: rgba(255, 255, 255, 0.6);
+        transform: translateX(-50%);
+    }
+
+    @keyframes floatUp {
+        0% { 
+            transform: translateY(100vh) rotate(0deg); 
+            opacity: 1; 
+        }
+        100% { 
+            transform: translateY(-200px) rotate(360deg); 
+            opacity: 0; 
+        }
+    }
+
+    /* Sparkles - Responsive */
+    .sparkle {
+        position: fixed;
+        width: clamp(3px, 0.8vw, 4px);
+        height: clamp(3px, 0.8vw, 4px);
+        background: white;
+        border-radius: 50%;
+        animation: sparkleAnim 1.5s ease-out infinite;
+        box-shadow: 0 0 clamp(5px, 1.5vw, 10px) white;
+    }
+
+    @keyframes sparkleAnim {
+        0%, 100% { opacity: 0; transform: scale(0); }
+        50% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Start Button - Fully Responsive */
+    #startBtn {
+        padding: clamp(0.875rem, 3vw, 1.125rem) clamp(1.5rem, 6vw, 2.5rem);
+        font-size: clamp(1rem, 3.5vw, 1.4em);
+        font-weight: 700;
+        cursor: pointer;
+        background: linear-gradient(135deg, #ffd700, #ffed4e);
+        border: none;
+        border-radius: 50px;
+        color: #333;
+        margin-top: clamp(1.5rem, 4vh, 1.875rem);
+        box-shadow: 0 0.625rem 1.875rem rgba(255, 215, 0, 0.4);
+        transition: all 0.3s ease;
+        opacity: 0;
+        animation: fadeInUp 1s forwards 1s;
+        position: relative;
+        overflow: hidden;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    #startBtn::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+    }
+
+    #startBtn:hover::before {
+        width: 300px;
+        height: 300px;
+    }
+
+    #startBtn:hover {
+        transform: scale(1.05) rotate(-2deg);
+        box-shadow: 0 0.9375rem 2.5rem rgba(255, 215, 0, 0.6);
+    }
+
+    #startBtn:active {
+        transform: scale(0.95);
+    }
+
+    #startBtn:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+        transform: scale(1);
+    }
+
+    #startBtn span {
+        position: relative;
+        z-index: 1;
+    }
+
+    #messagesContainer {
+        padding: clamp(2rem, 5vh, 2.5rem) clamp(1rem, 3vw, 1.25rem);
+        max-width: min(95%, 56.25rem);
+        margin: 0 auto;
+    }
+
+    /* Fireworks effect - Responsive */
+    .firework {
+        position: fixed;
+        width: clamp(3px, 0.8vw, 4px);
+        height: clamp(3px, 0.8vw, 4px);
+        background: white;
+        border-radius: 50%;
+        animation: explode 1s ease-out forwards;
+    }
+
+    @keyframes explode {
+        0% {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+        100% {
+            opacity: 0;
+            transform: translate(var(--tx), var(--ty));
+        }
+    }
+
+    /* Small Mobile Devices */
+    @media (max-width: 480px) {
+        .hero-section {
+            padding: 1rem 0.75rem;
+        }
+
+        h1 {
+            font-size: clamp(1.75rem, 10vw, 2.5rem);
+            padding: 0 0.5rem;
+        }
+
+        .subtitle {
+            font-size: clamp(0.9rem, 5vw, 1.2rem);
+            padding: 0 0.5rem;
+        }
+
+        .message {
+            font-size: clamp(0.9rem, 4.5vw, 1.1rem);
+            padding: 0.875rem 1rem;
+            margin: 0.75rem auto;
+            border-radius: 12px;
+        }
+
+        #startBtn {
+            padding: 0.75rem 1.25rem;
+            font-size: clamp(0.9rem, 4.5vw, 1.1rem);
+            margin-top: 1.25rem;
+            border-radius: 40px;
+        }
+
+        #startBtn:hover {
+            transform: scale(1.02);
+        }
+
+        .balloon {
+            width: clamp(35px, 10vw, 45px);
+            height: clamp(47px, 13vw, 60px);
+        }
+
+        #messagesContainer {
+            padding: 1.5rem 0.75rem;
+        }
+    }
+
+    /* Tablets Portrait */
+    @media (min-width: 481px) and (max-width: 768px) {
+        h1 {
+            font-size: clamp(2.5rem, 9vw, 3.5rem);
+        }
+
+        .subtitle {
+            font-size: clamp(1.1rem, 4.5vw, 1.5rem);
+        }
+
+        .message {
+            font-size: clamp(1.1rem, 4vw, 1.3rem);
+            padding: 1.125rem 1.5rem;
+        }
+
+        #startBtn {
+            padding: 0.875rem 1.75rem;
+            font-size: clamp(1.1rem, 4vw, 1.3rem);
+        }
+    }
+
+    /* Tablets Landscape & Small Laptops */
+    @media (min-width: 769px) and (max-width: 1024px) {
+        h1 {
+            font-size: clamp(3rem, 7vw, 4rem);
+        }
+
+        .subtitle {
+            font-size: clamp(1.3rem, 3.5vw, 1.7rem);
+        }
+
+        .message {
+            font-size: clamp(1.2rem, 3.5vw, 1.4rem);
+            padding: 1.25rem 2rem;
+        }
+
+        #startBtn {
+            padding: 1rem 2rem;
+            font-size: clamp(1.2rem, 3.5vw, 1.35rem);
+        }
+    }
+
+    /* Large Screens */
+    @media (min-width: 1025px) {
+        h1 {
+            font-size: clamp(3.5rem, 6vw, 4.5rem);
+        }
+
+        .subtitle {
+            font-size: clamp(1.5rem, 3vw, 1.8rem);
+        }
+
+        .message {
+            font-size: clamp(1.3rem, 2.5vw, 1.5rem);
+        }
+
+        #startBtn {
+            padding: 1.125rem 2.5rem;
+            font-size: clamp(1.25rem, 2.5vw, 1.4rem);
+        }
+    }
+
+    /* Landscape Mode Adjustments */
+    @media (max-height: 600px) and (orientation: landscape) {
+        .hero-section {
+            min-height: auto;
+            padding: 2rem 1rem;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 6vh, 2.5rem);
+            margin: 0.5rem 0;
+        }
+
+        .subtitle {
+            font-size: clamp(0.9rem, 4vh, 1.3rem);
+            margin: 0.5rem 0;
+        }
+
+        #startBtn {
+            padding: 0.625rem 1.5rem;
+            font-size: clamp(0.9rem, 3.5vh, 1.1rem);
+            margin-top: 1rem;
+        }
+
+        .message {
+            padding: 0.75rem 1.25rem;
+            margin: 0.75rem auto;
+        }
+
+        #messagesContainer {
+            padding: 1.5rem 1rem;
+        }
+    }
+
+    /* High DPI Displays */
+    @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+        .message {
+            border-width: 1px;
+        }
+
+        .balloon::after {
+            width: 1.5px;
+        }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+
+    /* Touch Device Optimizations */
+    @media (hover: none) and (pointer: coarse) {
+        #startBtn:hover {
+            transform: none;
+        }
+
+        #startBtn:active {
+            transform: scale(0.95);
+        }
+
+        .message:hover {
+            transform: translateX(0);
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="hero-section">
+    <h1>🌸 Happy Birthday Vani Mam 🌸</h1>
+    <p class="subtitle">You are truly a GEM for us ✨💎</p>
+    <button id="startBtn"><span>🎈 Start the Celebration 🎈</span></button>
+</div>
+
+<div id="messagesContainer"></div>
+
+<audio id="bgMusic" src="https://www.bensound.com/bensound-music/bensound-sweet.mp3" loop></audio>
+
+<script>
+    const birthdayMessages = [
+        "💝 This is for you, Mam — With love and gratitude, from Deepak ✨",
+        "🌟 Behind every successful student, there is always a teacher who believed in them first. For us, that teacher is you, Vani Mam. You are not just a mentor, but a guide, a motivator, and a shining gem who makes every path brighter.",
+        "✨ Your wisdom inspires, your kindness touches hearts, and your dedication builds futures. On this special day, we celebrate YOU — the gem of our journey.",
+        "🎂 May your birthday be filled with joy, peace, and endless blessings. You deserve the world's best because you always bring out the best in us.",
+        "🌹 Wishing you a birthday filled with joy, respect, and endless blessings, Vani Mam!",
+        "🌸 To our guiding light — may your year be as inspiring as you are!",
+        "💐 We feel so lucky to have you as our mentor. You truly are a gem for us!",
+        "🎉 Thank you for inspiring us every day. Wishing you health, peace, and joy!",
+        "🌟 Happy Birthday Vani Mam — may your journey ahead be bright and successful!"
+    ];
+
+    const startBtn = document.getElementById("startBtn");
+    const bgMusic = document.getElementById("bgMusic");
+    const container = document.getElementById("messagesContainer");
+
+    // Responsive balloon count based on screen size
+    function getBalloonCount() {
+        const width = window.innerWidth;
+        if (width < 480) return 2;
+        if (width < 768) return 3;
+        return 3;
+    }
+
+    // Responsive confetti count
+    function getConfettiCount() {
+        const width = window.innerWidth;
+        if (width < 480) return 5;
+        if (width < 768) return 7;
+        return 10;
+    }
+
+    // Responsive sparkle count
+    function getSparkleCount() {
+        const width = window.innerWidth;
+        if (width < 480) return 3;
+        if (width < 768) return 4;
+        return 5;
+    }
+
+    // Responsive firework particles
+    function getFireworkParticles() {
+        const width = window.innerWidth;
+        if (width < 480) return 20;
+        if (width < 768) return 25;
+        return 30;
+    }
+
+    function createBalloons() {
+        const count = getBalloonCount();
+        for (let i = 0; i < count; i++) {
+            let balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            balloon.style.left = Math.random() * 100 + 'vw';
+            const colors = ['#ff6b9d', '#c44569', '#4facfe', '#00f2fe', '#ffd700', '#ff9ff3'];
+            balloon.style.background = `linear-gradient(135deg, ${colors[Math.floor(Math.random() * colors.length)]}, ${colors[Math.floor(Math.random() * colors.length)]})`;
+            balloon.style.animationDuration = (8 + Math.random() * 4) + 's';
+            balloon.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(balloon);
+            setTimeout(() => balloon.remove(), 12000);
+        }
+    }
+
+    function createConfetti() {
+        const count = getConfettiCount();
+        for (let i = 0; i < count; i++) {
+            let confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.background = `hsl(${Math.random() * 360}, 80%, 60%)`;
+            confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+            confetti.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 5000);
+        }
+    }
+
+    function createSparkles() {
+        const count = getSparkleCount();
+        for (let i = 0; i < count; i++) {
+            let sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.top = Math.random() * 100 + 'vh';
+            sparkle.style.animationDelay = Math.random() + 's';
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1500);
+        }
+    }
+
+    function createFirework(x, y) {
+        const colors = ['#ff6b9d', '#4facfe', '#ffd700', '#00f2fe', '#ff9ff3', '#c44569'];
+        const particleCount = getFireworkParticles();
+        const velocity = window.innerWidth < 768 ? 40 : 50;
+        const randomVelocity = window.innerWidth < 768 ? 30 : 50;
+        
+        for (let i = 0; i < particleCount; i++) {
+            let particle = document.createElement('div');
+            particle.className = 'firework';
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            const angle = (Math.PI * 2 * i) / particleCount;
+            const vel = velocity + Math.random() * randomVelocity;
+            particle.style.setProperty('--tx', Math.cos(angle) * vel + 'px');
+            particle.style.setProperty('--ty', Math.sin(angle) * vel + 'px');
+            
+            document.body.appendChild(particle);
+            setTimeout(() => particle.remove(), 1000);
+        }
+    }
+
+    startBtn.addEventListener("click", () => {
+        bgMusic.play();
+        startBtn.disabled = true; 
+        startBtn.innerHTML = "<span>🎉 Celebration in Progress 🎉</span>";
+
+        // Create initial fireworks
+        createFirework(window.innerWidth / 2, window.innerHeight / 3);
+        setTimeout(() => createFirework(window.innerWidth / 4, window.innerHeight / 2), 500);
+        setTimeout(() => createFirework(3 * window.innerWidth / 4, window.innerHeight / 2), 1000);
+
+        let count = 0;
+        let balloonInterval = setInterval(createBalloons, 1500);
+        let confettiInterval = setInterval(createConfetti, 800);
+        let sparkleInterval = setInterval(createSparkles, 600);
+
+        let messageInterval = setInterval(() => {
+            if (count < birthdayMessages.length) { 
+                let msg = document.createElement("div");
+                msg.className = "message";
+                msg.textContent = birthdayMessages[count];
+                msg.style.animationDelay = '0s';
+                container.appendChild(msg);
+                
+                // Create firework when message appears
+                const rect = msg.getBoundingClientRect();
+                setTimeout(() => {
+                    createFirework(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                }, 300);
+                
+                count++;
+            } else {
+                clearInterval(messageInterval);
+                clearInterval(confettiInterval);
+                setTimeout(() => {
+                    clearInterval(balloonInterval);
+                    clearInterval(sparkleInterval);
+                }, 5000);
+            }
+        }, 2000);
+
+        // Scroll smoothly to messages
+        setTimeout(() => {
+            container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 2200);
+    });
+
+    // Add some initial sparkles
+    setInterval(() => {
+        if (startBtn.disabled) return;
+        createSparkles();
+    }, 2000);
+
+    // Handle window resize
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => {
+            // Adjust effects on resize if needed
+        }, 250);
+    });
+</script>
+
+</body>
+</html>
